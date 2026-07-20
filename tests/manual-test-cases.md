@@ -49,4 +49,19 @@ This document logs manual verification test cases for the source files, testing 
 | **TC-D-07** | Invalid Price Input | `price: "abc", discount: 10` | `0` | `0` | `PASSED` | Returns 0 for invalid prices. |
 | **TC-D-08** | Invalid Discount Bounds | `price: 100, discount: 120` | `100` | `100` | `PASSED` | Ignores discount if > 100 or < 0. |
 
+---
+
+## 4. Text Analyzer (`analyzeText`)
+
+### Test Cases
+
+| Case ID | Input Description | Input | Expected Output | Actual Output | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-TA-01** | Standard Sentence | `"Hello world! This is a simple test. What is the longest word here?"` | `{ charCount: 66, wordCount: 13, sentenceCount: 3, longestWord: "longest" }` | `{ charCount: 66, wordCount: 13, sentenceCount: 3, longestWord: "longest" }` | `PASSED` | Basic functional test. |
+| **TC-TA-02** | Newlines and Tabs | `"Line1\nLine2\tLine3"` | `{ charCount: 17, wordCount: 3, sentenceCount: 0, longestWord: "Line1" }` | `{ charCount: 17, wordCount: 3, sentenceCount: 0, longestWord: "Line1" }` | `PASSED` | Correctly counts words separated by space regex. |
+| **TC-TA-03** | Empty String | `""` | `{ charCount: 0, wordCount: 0, sentenceCount: 0, longestWord: "" }` | `{ charCount: 0, wordCount: 0, sentenceCount: 0, longestWord: "" }` | `PASSED` | Empty string returns baseline. |
+| **TC-TA-04** | Non-String input (Number) | `12345` | `{ charCount: 0, wordCount: 0, sentenceCount: 0, longestWord: "" }` | `{ charCount: 0, wordCount: 0, sentenceCount: 0, longestWord: "" }` | `PASSED` | Gracefully returns empty output. |
+| **TC-TA-05** | Punctuation Stripping | `"Supercalifragilisticexpialidocious!"` | `{ charCount: 35, wordCount: 1, sentenceCount: 1, longestWord: "Supercalifragilisticexpialidocious" }` | `{ charCount: 35, wordCount: 1, sentenceCount: 1, longestWord: "Supercalifragilisticexpialidocious" }` | `PASSED` | Removes "!" from longest word. |
+
+
 
