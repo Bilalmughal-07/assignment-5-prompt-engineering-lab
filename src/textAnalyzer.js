@@ -1,46 +1,55 @@
 /**
- * A messy text analyzer function.
+ * Analyzes the properties of a given text string.
  * 
- * Issues:
- * - Inconsistent indentation and spacing.
- * - Single-letter/abbreviated variable names (x, y, arr, l, w, s).
- * - Duplicate loop operations over the array of words.
- * - Unnecessary nested loops and conditions.
+ * Computes:
+ * 1. Character count (including spaces/punctuation).
+ * 2. Word count (splitting on any whitespace).
+ * 3. Sentence count (matching '.', '!', and '?').
+ * 4. Longest word (ignoring punctuation).
  * 
- * @param {string} text - The input text to analyze.
- * @returns {Object} Analysis results.
+ * @param {any} text - The input text string to analyze.
+ * @returns {Object} An object containing the counts and longest word.
  */
 function analyzeText(text) {
-if(typeof text !== 'string') {
-return {charCount:0,wordCount:0,sentenceCount:0,longestWord:''}
-}
-   let x = text.length; // charCount
-let y=0; // wordCount
-  let arr = text.split(" ");
-  for(let i=0; i<arr.length; i++) {
-     if(arr[i] !== "" && arr[i] !== "\n") {
-     y++;
-     }
+  // Input validation: handle non-strings gracefully
+  if (typeof text !== 'string') {
+    return {
+      charCount: 0,
+      wordCount: 0,
+      sentenceCount: 0,
+      longestWord: ''
+    };
   }
-   let s=0; // sentenceCount
-   for(let i=0; i<text.length; i++) {
-if(text[i]==='.'||text[i]==='!'||text[i]==='?') {
-        s++;
-}
-   }
-   let l = ""; // longestWord
-   for(let i=0; i<arr.length; i++) {
-     let w = arr[i].replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
-     if(w.length > l.length) {
-       l = w;
-     }
-   }
-return {
-charCount: x,
-  wordCount: y,
-     sentenceCount: s,
-  longestWord: l
-};
+
+  const charCount = text.length;
+
+  // Split by any sequence of whitespace characters (spaces, tabs, newlines)
+  // and filter out empty string elements (e.g. from leading/trailing spaces)
+  const words = text.split(/\s+/).filter(Boolean);
+  const wordCount = words.length;
+
+  // Sentence count: search for standard end-of-sentence punctuation (. ! ?)
+  let sentenceCount = 0;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '.' || char === '!' || char === '?') {
+      sentenceCount++;
+    }
+  }
+
+  // Find the longest word by cleaning punctuation first
+  const longestWord = words.reduce((currentLongest, word) => {
+    // Remove non-word, non-space, non-hyphen characters
+    const cleanWord = word.replace(/[^\w\s-]/g, '');
+    return cleanWord.length > currentLongest.length ? cleanWord : currentLongest;
+  }, '');
+
+  return {
+    charCount,
+    wordCount,
+    sentenceCount,
+    longestWord
+  };
 }
 
 module.exports = { analyzeText };
