@@ -6,8 +6,16 @@
  * 2. Contains at least one lowercase letter
  * 3. Contains at least one uppercase letter
  * 4. Contains at least one numeric digit
- * 5. Contains at least one special character (e.g., !@#$%^&* etc.)
- * 
+ * 5. Contains at least one special character (excluding whitespace)
+ */
+
+// Compile-cached regular expression patterns (Senior Engineer Recommendation)
+const REGEX_LOWERCASE = /[a-z]/;
+const REGEX_UPPERCASE = /[A-Z]/;
+const REGEX_DIGIT = /[0-9]/;
+const REGEX_SPECIAL = /[^a-zA-Z0-9\s]/;
+
+/**
  * @param {any} password - The password string to evaluate.
  * @returns {Object} An object containing the score, label, and detailed criteria breakdown.
  */
@@ -27,22 +35,12 @@ function checkPasswordStrength(password) {
     };
   }
 
-  // 1. Length check (>= 8 characters)
+  // Evaluate criteria using module-level constants
   const minLength = password.length >= 8;
-
-  // 2. Lowercase check (at least one lowercase letter)
-  const hasLowercase = /[a-z]/.test(password);
-
-  // 3. Uppercase check (at least one uppercase letter)
-  const hasUppercase = /[A-Z]/.test(password);
-
-  // 4. Numeric check (at least one digit)
-  const hasDigit = /[0-9]/.test(password);
-
-  // 5. Special character check (at least one symbol)
-  // We check for characters that are not letters, digits, or spaces.
-  // This is a robust approach that catches all standard symbols without missing edge cases.
-  const hasSpecialChar = /[^a-zA-Z0-9\s]/.test(password);
+  const hasLowercase = REGEX_LOWERCASE.test(password);
+  const hasUppercase = REGEX_UPPERCASE.test(password);
+  const hasDigit = REGEX_DIGIT.test(password);
+  const hasSpecialChar = REGEX_SPECIAL.test(password);
 
   // Calculate score (count how many criteria are true)
   const criteriaList = [minLength, hasLowercase, hasUppercase, hasDigit, hasSpecialChar];
@@ -69,5 +67,5 @@ function checkPasswordStrength(password) {
   };
 }
 
-// Export the function for testing purposes (CommonJS format)
+// Export the function for testing purposes
 module.exports = { checkPasswordStrength };

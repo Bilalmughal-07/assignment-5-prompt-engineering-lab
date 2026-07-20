@@ -6,7 +6,15 @@
  * 2. Negative prices (caps final price at 0).
  * 3. Type check crashes (safely validates coupon string types).
  * 4. Invalid inputs (converts string numbers, handles invalid types gracefully).
- * 
+ */
+
+// Configuration Map for Coupons (Senior Engineer Recommendation)
+const COUPON_MAP = {
+  'FLAT10': 10,
+  'FLAT5': 5
+};
+
+/**
  * @param {any} price - The original price of the item.
  * @param {any} discount - The discount percentage (0 to 100).
  * @param {any} coupon - An optional coupon code string ("FLAT10" or "FLAT5").
@@ -31,13 +39,12 @@ function calculateDiscount(price, discount, coupon) {
   const discountAmount = parsedPrice * (parsedDiscount / 100);
   let finalPrice = parsedPrice - discountAmount;
 
-  // Coupon validation: only apply if coupon is a valid string
+  // Coupon validation: only apply if coupon is a valid string and matches a coupon key
   if (typeof coupon === 'string') {
     const couponUpper = coupon.trim().toUpperCase();
-    if (couponUpper === 'FLAT10') {
-      finalPrice = finalPrice - 10;
-    } else if (couponUpper === 'FLAT5') {
-      finalPrice = finalPrice - 5;
+    const flatDiscount = COUPON_MAP[couponUpper];
+    if (flatDiscount !== undefined) {
+      finalPrice = finalPrice - flatDiscount;
     }
   }
 
