@@ -17,6 +17,14 @@ This document outlines the policy and guidelines for responsible and ethical AI 
 ### Personal Information (PII)
 * **Exclude PII**: Keep names, phone numbers, social security values, and bank info completely out of AI contexts.
 
+### API Keys & Secrets
+* **No Production Keys**: Never submit live API keys, private credentials, database passwords, or auth tokens to public AI services.
+* **Mock Placeholders**: If asking AI to write connection configurations, replace all secrets with placeholders like `db_password_here` or `my_api_key_val`.
+
+### Environment Files (.env)
+* **Exclude .env Files**: Ensure that `.env` and configuration profiles are strictly ignored by `.gitignore` so they are never committed.
+* **No Env Copying**: Never paste the contents of your local `.env` file into AI systems. Share only generic configuration templates (e.g., `PORT=3000`, `DB_HOST=localhost`) for troubleshooting.
+
 ---
 
 ## 2. Code Quality & AI Limitations
