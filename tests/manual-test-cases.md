@@ -32,3 +32,21 @@ This document logs manual verification test cases for the source files, testing 
 | **TC-V-05** | Empty Form Data Object | `{}` | `{ isValid: false, errors: { name: "Name is required.", email: "Email is required.", phone: "Phone number is required.", password: "Password is required.", confirmPassword: "Confirm password is required." } }` | `{ isValid: false, errors: { name: 'Name is required.', email: 'Email is required.', phone: 'Phone number is required.', password: 'Password is required.', confirmPassword: 'Confirm password is required.' } }` | `PASSED` | All required fields trigger error. |
 | **TC-V-06** | Null Form Input | `null` | `{ isValid: false, errors: { name: "Form data is missing or invalid.", email: "", phone: "", password: "", confirmPassword: "" } }` | `{ isValid: false, errors: { name: 'Form data is missing or invalid.', email: '', phone: '', password: '', confirmPassword: '' } }` | `PASSED` | Graceful crash prevention. |
 
+---
+
+## 3. Discount Calculator (`calculateDiscount`)
+
+### Test Cases
+
+| Case ID | Input Description | Input | Expected Output | Actual Output | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-D-01** | Valid Price & Discount | `price: 100, discount: 20` | `80` | `80` | `PASSED` | Standard discount check. |
+| **TC-D-02** | String Input Parsing | `price: "100", discount: "15"` | `85` | `85` | `PASSED` | Casts string values successfully. |
+| **TC-D-03** | Float Precision Check | `price: 99.99, discount: 20` | `79.99` | `79.99` | `PASSED` | Corrects standard JS precision error. |
+| **TC-D-04** | Valid Coupon Code | `price: 100, discount: 10, coupon: "FLAT10"` | `80` | `80` | `PASSED` | Applies coupon on top of discount. |
+| **TC-D-05** | Flat Coupon below Zero | `price: 8, discount: 0, coupon: "FLAT10"` | `0` | `0` | `PASSED` | Caps final price at 0, no negative value. |
+| **TC-D-06** | Non-String Coupon | `price: 100, discount: 10, coupon: true` | `90` | `90` | `PASSED` | Ignores non-string coupon, no crash. |
+| **TC-D-07** | Invalid Price Input | `price: "abc", discount: 10` | `0` | `0` | `PASSED` | Returns 0 for invalid prices. |
+| **TC-D-08** | Invalid Discount Bounds | `price: 100, discount: 120` | `100` | `100` | `PASSED` | Ignores discount if > 100 or < 0. |
+
+
