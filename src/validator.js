@@ -11,7 +11,7 @@ const { checkPasswordStrength } = require('./passwordStrength.js');
  * - confirmPassword: Required, must match password.
  * 
  * @param {Object} data - The form data object.
- * @returns {Object} Validation result containing `isValid` and `errors`.
+ * @returns {Object} Validation result containing `isValid`, `errors`, and `normalizedData`.
  */
 function validateForm(data) {
   const result = {
@@ -22,7 +22,8 @@ function validateForm(data) {
       phone: '',
       password: '',
       confirmPassword: ''
-    }
+    },
+    normalizedData: null
   };
 
   // Handle null, undefined, or non-object input gracefully
@@ -47,7 +48,6 @@ function validateForm(data) {
   if (!email) {
     result.errors.email = 'Email is required.';
   } else {
-    // Standard email validation pattern
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       result.errors.email = 'Please enter a valid email address.';
@@ -56,17 +56,14 @@ function validateForm(data) {
 
   // 3. Phone Validation
   const rawPhone = typeof data.phone === 'string' ? data.phone.trim() : '';
+  let digitsOnly = '';
   if (!rawPhone) {
     result.errors.phone = 'Phone number is required.';
   } else {
     // Strip optional '+' prefix, spaces, and hyphens to count digits
-    let digitsOnly = rawPhone;
-    if (digitsOnly.startsWith('+')) {
-      digitsOnly = digitsOnly.substring(1);
-    }
+    digitsOnly = rawPhone.startsWith('+') ? rawPhone.substring(1) : rawPhone;
     digitsOnly = digitsOnly.replace(/[\s-]/g, '');
 
-    // Validate phone structure (only allowed characters: digits, spaces, hyphens, optional + prefix)
     const phoneStructureRegex = /^\+?[0-9\s-]+$/;
     if (!phoneStructureRegex.test(rawPhone) || digitsOnly.length < 10 || digitsOnly.length > 15 || !/^[0-9]+$/.test(digitsOnly)) {
       result.errors.phone = 'Phone number must contain between 10 and 15 digits (only numbers, spaces, hyphens, and + allowed).';
@@ -94,6 +91,16 @@ function validateForm(data) {
 
   // Check if any errors exist
   result.isValid = Object.values(result.errors).every(errorMsg => errorMsg === '');
+
+  // Populate normalizedData only if the entire form validation is successful
+  if (result.isValid) {
+    result.normalizedData = {
+      name: name,
+      email: email.toLowerCase(),
+      phone: (rawPhone.startsWith('+') ? '+' : '') + digitsOnly,
+      password: password
+    };
+  }
 
   return result;
 }
